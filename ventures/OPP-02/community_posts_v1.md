@@ -1,6 +1,6 @@
 # Shortlist: community posts v1 (for Will's approval, nothing posted)
 
-All posts go out only after the landing page is live at its real URL ([LINK] below). Each is posted from Will's own account on that site.
+All posts go out only after the landing page is live at its real URL (https://tally.so/r/rDlEyv below). Each is posted from Will's own account on that site.
 
 ---
 
@@ -13,7 +13,7 @@ My background is leveraged finance and PE. A common complaint among buyers of sm
 
 I'm building Shortlist to fix that. You set your buy box once (size, industry, geography, multiple ceiling, recurring-revenue floor, owner hours). Every Monday you get the handful of listings that fit, with the ask shown as a multiple of stated SDE and revenue, and red flags (customer concentration, declining revenue, owner dependence) called out up front.
 
-It's early. I'm opening a founding cohort at $49/month for the first 50 people, and I'd rather build it around real buy boxes than guess. If it would save you time, join the waitlist here: [LINK]
+It's early. I'm opening a founding cohort at $49/month for the first 50 people, and I'd rather build it around real buy boxes than guess. If it would save you time, join the waitlist here: https://tally.so/r/rDlEyv
 
 Happy to hear what would make this useless or indispensable for you.
 
@@ -28,7 +28,7 @@ Buyers of small businesses and micro-SaaS (searchers, independent sponsors, hold
 
 I'm testing whether a middle option is worth paying for: a weekly shortlist filtered to your buy box with normalized multiples and red flags. Founding price $49/month. Before building the full pipeline I want 40 waitlist signups and 5 pre-orders in 3 weeks; if I don't hit that, I'll kill it and write up why.
 
-Waitlist: [LINK]. Feedback on the pricing or the idea very welcome.
+Waitlist: https://tally.so/r/rDlEyv. Feedback on the pricing or the idea very welcome.
 
 ---
 
@@ -45,4 +45,4 @@ I'm building a weekly shortlist of businesses for sale filtered to your own buy 
 2. What's the first thing that makes you drop a listing?
 3. Would you pay ~$49/month if it cut that time by most of the way?
 
-Waitlist is here if useful: [LINK]. Not selling anything else.
+Waitlist is here if useful: https://tally.so/r/rDlEyv. Not selling anything else.
