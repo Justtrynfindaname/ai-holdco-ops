@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortlist: screened small-business deals, every week</title>
+<meta name="description" content="A weekly shortlist of small businesses and micro-SaaS for sale, screened against your buy box and normalized to SDE multiples.">
+<style>
+  :root { --ink:#14213d; --muted:#5b6577; --line:#e3e7ee; --accent:#1f6f5c; --bg:#fbfbf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 24px; }
+  header { padding:20px 0; display:flex; justify-content:space-between; align-items:center; }
+  .logo { font-weight:700; letter-spacing:-.02em; font-size:20px; }
+  .logo span { color:var(--accent); }
+  .hero { padding:64px 0 40px; }
+  h1 { font-size:clamp(32px,5vw,50px); line-height:1.1; letter-spacing:-.03em; margin:0 0 18px; max-width:760px; }
+  .lede { font-size:20px; color:var(--muted); max-width:640px; margin:0 0 28px; }
+  form { display:flex; gap:10px; flex-wrap:wrap; max-width:620px; }
+  input, select { flex:1 1 220px; padding:13px 14px; font:inherit; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  button { padding:13px 22px; font:inherit; font-weight:600; color:#fff; background:var(--accent); border:0; border-radius:8px; cursor:pointer; }
+  .fine { font-size:14px; color:var(--muted); margin-top:10px; }
+  .msg { font-size:15px; margin-top:12px; min-height:1.4em; }
+  section { padding:44px 0; border-top:1px solid var(--line); }
+  h2 { font-size:26px; letter-spacing:-.02em; margin:0 0 18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:22px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px; }
+  .card h3 { margin:0 0 6px; font-size:18px; }
+  .card p { margin:0; color:var(--muted); font-size:16px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:15px; }
+  th, td { text-align:left; padding:11px 14px; border-bottom:1px solid var(--line); }
+  th { background:#f2f4f7; font-weight:600; }
+  .tag { display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:99px; background:#e7f3ef; color:var(--accent); }
+  .price { font-size:40px; font-weight:700; letter-spacing:-.02em; }
+  footer { padding:32px 0 48px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo">Short<span>list</span></div><a href="#join">Join the waitlist</a></header>
+
+  <div class="hero">
+    <h1>Stop reading 400 listings a week. Get the five that fit your buy box.</h1>
+    <p class="lede">Shortlist screens small businesses and micro-SaaS for sale every week, normalizes asking prices to SDE and revenue multiples, flags red flags, and sends you only what matches your criteria.</p>
+    <form id="join" novalidate>
+      <input type="email" name="email" placeholder="you@fund.com" required aria-label="Email">
+      <select name="buyer_type" aria-label="Buyer type">
+        <option value="">I am a…</option>
+        <option>Self-funded searcher</option>
+        <option>Traditional search fund</option>
+        <option>Independent sponsor</option>
+        <option>Holdco / family office</option>
+        <option>Individual buyer</option>
+      </select>
+      <button type="submit">Get early access</button>
+    </form>
+    <p class="fine">Founding members lock in $49/month. No card needed to join the waitlist.</p>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
+
+  <section>
+    <h2>What you get each Monday</h2>
+    <div class="grid">
+      <div class="card"><h3>Your buy box, enforced</h3><p>Set size, industry, geography, multiple ceiling, owner-hours and recurring-revenue floor once. Everything else is filtered out.</p></div>
+      <div class="card"><h3>Normalized numbers</h3><p>Asking price shown as a multiple of stated SDE and revenue, side by side with the market median for that size band.</p></div>
+      <div class="card"><h3>Red flags up front</h3><p>Customer concentration, declining trailing revenue, owner dependence and platform risk called out before you spend an hour on a call.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What a shortlist entry looks like</h2>
+    <p class="fine" style="margin-top:-8px">Illustrative format only. These are not real listings.</p>
+    <table>
+      <tr><th>Business</th><th>Ask</th><th>SDE</th><th>Multiple</th><th>Fit</th><th>Flag</th></tr>
+      <tr><td>B2B scheduling SaaS, 140 customers</td><td>$420k</td><td>$118k</td><td>3.6x</td><td><span class="tag">8/10</span></td><td>Top customer 14% of revenue</td></tr>
+      <tr><td>Commercial cleaning, 3 metro contracts</td><td>$650k</td><td>$205k</td><td>3.2x</td><td><span class="tag">7/10</span></td><td>Owner runs sales</td></tr>
+      <tr><td>Niche e-commerce, subscription refills</td><td>$190k</td><td>$61k</td><td>3.1x</td><td><span class="tag">6/10</span></td><td>Single marketplace channel</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Pricing</h2>
+    <div class="grid">
+      <div class="card"><div class="price">$49<span style="font-size:18px;color:var(--muted)">/mo</span></div><p>Founding member price for the first 50 subscribers. One buy box, weekly shortlist, cancel any time.</p></div>
+      <div class="card"><div class="price">$149<span style="font-size:18px;color:var(--muted)">/mo</span></div><p>Teams and independent sponsors. Up to five buy boxes, daily alerts on high-fit listings, CSV export.</p></div>
+    </div>
+  </section>
+
+  <footer>Shortlist is in development. We only summarize and link to listings from sources that permit it, and we never sell your email.</footer>
+</div>
+<script>
+  // Set this to a form endpoint (e.g. Tally / Formspree) once hosting is authorized.
+  const FORM_ENDPOINT = "";
+  document.getElementById("join").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById("msg");
+    const data = new FormData(e.target);
+    if (!/^\S+@\S+\.\S+$/.test(data.get("email") || "")) { msg.textContent = "Please enter a valid email."; return; }
+    if (!FORM_ENDPOINT) { msg.textContent = "Signups open shortly. This preview is not collecting emails yet."; return; }
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      msg.textContent = r.ok ? "You're on the list. We'll email you when the first shortlist ships." : "Something went wrong. Please try again.";
+      if (r.ok) e.target.reset();
+    } catch { msg.textContent = "Something went wrong. Please try again."; }
+  });
+</script>
+</body>
+</html>
