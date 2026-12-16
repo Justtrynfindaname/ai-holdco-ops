@@ -15,7 +15,8 @@ Method (all figures USD thousands, seller-stated unless verified):
                       revenue, one customer > 15%, recurring < 70%,
                       ToS/regulatory flag, no positive stressed cash
   AI risk           : low / medium / high / unknown sets the shock
-                      (20/35/50%) and multiple cap (3.5/3.0/2.0x); high
+                      (20/35/35%) and multiple cap (3.5/3.0/2.0x, high
+                      also needs a 3-yr payback on base cash); high
                       and unknown cannot PASS (CONDITIONAL at best). Default cap
                       $300k (AUTH-16).
   verdict           : PASS        ceiling >= ask, no hard fail, recurring
@@ -49,8 +50,10 @@ DEFAULT_CAP_K = 300.0  # AUTH-16, Will 2026-12-16
 # disruption"). Each level sets the revenue shock and the SDE multiple cap.
 # high = a general model already does the core job (content, templates,
 # proofreading, text-to-SQL, thin AI wrappers). Not excluded (Will,
-# 2026-12-16: disruption takes time), but priced for it: 50% shock, 2.0x,
-# and capped at CONDITIONAL so a person reviews it.
+# 2026-12-16: disruption takes time), but priced for it: 35% shock, 2.0x
+# SDE and a 3-year payback on base cash, and capped at CONDITIONAL so a
+# person reviews it.
+HIGH_RISK_PAYBACK_YEARS = 3.0
 # medium = a feature AI agents or platforms could absorb: deeper shock.
 # low = system of record, payments, compliance, proprietary data,
 # physical-world or regulated workflow: standard terms.
@@ -59,7 +62,7 @@ AI_RISK_TERMS = {
     "low": (0.20, 3.5),
     "medium": (0.35, 3.0),
     "unknown": (0.35, 3.0),
-    "high": (0.50, 2.0),
+    "high": (0.35, 2.0),
 }
 
 
@@ -131,14 +134,14 @@ def underwrite(deal: Deal, cap: float = DEFAULT_CAP_K, ai_adjust: bool = True) -
     labor = deal.owner_hours * 52 * LABOR_RATE_K
     base = deal.sde - labor - MAINTENANCE_K
     stressed = deal.sde - shock * revenue - labor - MAINTENANCE_K
-    ceiling = (
-        min(
-            multiple * deal.sde,
-            max(base, 0) / BASE_YIELD_FLOOR,
-            max(stressed, 0) / STRESSED_YIELD_FLOOR,
-        )
-        - CLOSING_RESERVE_K
-    )
+    limits = [
+        multiple * deal.sde,
+        max(base, 0) / BASE_YIELD_FLOOR,
+        max(stressed, 0) / STRESSED_YIELD_FLOOR,
+    ]
+    if ai_adjust and deal.ai_risk == "high":
+        limits.append(HIGH_RISK_PAYBACK_YEARS * max(base, 0))
+    ceiling = min(limits) - CLOSING_RESERVE_K
     ceiling = max(ceiling, 0.0)
 
     reasons: list[str] = []
@@ -170,7 +173,7 @@ def underwrite(deal: Deal, cap: float = DEFAULT_CAP_K, ai_adjust: bool = True) -
         if ai_adjust and deal.ai_risk == "unknown":
             reasons.append("AI risk not assessed")
         if ai_adjust and deal.ai_risk == "high":
-            reasons.append("high AI risk: priced at 50% shock, 2.0x")
+            reasons.append("high AI risk: 35% shock, 2.0x, 3-yr payback")
     elif ceiling >= CONDITIONAL_BAND * deal.ask:
         verdict = "CONDITIONAL"
         reasons.append(f"bid <= {ceiling:.1f}k vs ask {deal.ask:.0f}k")
