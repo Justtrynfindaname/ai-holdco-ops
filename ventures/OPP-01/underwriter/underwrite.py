@@ -16,7 +16,7 @@ Method (all figures USD thousands, seller-stated unless verified):
                       ToS/regulatory flag, no positive stressed cash
   AI risk           : low / medium / high / unknown sets the shock
                       (20/35/50%) and multiple cap (3.5/3.0/2.0x); high
-                      is a hard fail; unknown cannot PASS. Default cap
+                      and unknown cannot PASS (CONDITIONAL at best). Default cap
                       $300k (AUTH-16).
   verdict           : PASS        ceiling >= ask, no hard fail, recurring
                                   share stated
@@ -48,7 +48,9 @@ DEFAULT_CAP_K = 300.0  # AUTH-16, Will 2026-12-16
 # AI-disruption risk (Will, 2026-12-16: "very concerned about SaaS ... AI
 # disruption"). Each level sets the revenue shock and the SDE multiple cap.
 # high = a general model already does the core job (content, templates,
-# proofreading, text-to-SQL, thin AI wrappers): hard fail.
+# proofreading, text-to-SQL, thin AI wrappers). Not excluded (Will,
+# 2026-12-16: disruption takes time), but priced for it: 50% shock, 2.0x,
+# and capped at CONDITIONAL so a person reviews it.
 # medium = a feature AI agents or platforms could absorb: deeper shock.
 # low = system of record, payments, compliance, proprietary data,
 # physical-world or regulated workflow: standard terms.
@@ -152,15 +154,13 @@ def underwrite(deal: Deal, cap: float = DEFAULT_CAP_K, ai_adjust: bool = True) -
         reasons.append(f"recurring {deal.recurring_share:.0%} < 70%")
     if deal.tos_flag:
         reasons.append("ToS / regulatory flag")
-    if ai_adjust and deal.ai_risk == "high":
-        reasons.append("high AI-disruption risk")
     if stressed <= 0:
         reasons.append("stressed cash <= 0")
 
     if reasons:
         verdict = "FAIL"
     elif ceiling >= deal.ask and deal.recurring_share is not None and not (
-        ai_adjust and deal.ai_risk == "unknown"
+        ai_adjust and deal.ai_risk in ("unknown", "high")
     ):
         verdict = "PASS"
     elif ceiling >= deal.ask:
@@ -169,6 +169,8 @@ def underwrite(deal: Deal, cap: float = DEFAULT_CAP_K, ai_adjust: bool = True) -
             reasons.append("recurring share not stated")
         if ai_adjust and deal.ai_risk == "unknown":
             reasons.append("AI risk not assessed")
+        if ai_adjust and deal.ai_risk == "high":
+            reasons.append("high AI risk: priced at 50% shock, 2.0x")
     elif ceiling >= CONDITIONAL_BAND * deal.ask:
         verdict = "CONDITIONAL"
         reasons.append(f"bid <= {ceiling:.1f}k vs ask {deal.ask:.0f}k")

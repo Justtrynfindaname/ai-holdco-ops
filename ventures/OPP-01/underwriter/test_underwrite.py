@@ -47,9 +47,11 @@ def test_backtest_verdict_agreement():
     assert agreement >= 0.90, mismatches
 
 
-def test_high_ai_risk_is_hard_fail():
+def test_high_ai_risk_is_priced_not_excluded():
     r = underwrite(Deal("x", "ai copy tool", ask=50, sde=60, recurring_share=1.0, ai_risk="high"))
-    assert r.verdict == "FAIL" and "high AI-disruption risk" in r.reasons
+    assert r.verdict == "CONDITIONAL"
+    assert r.ceiling == underwrite(Deal("x", "a", ask=50, sde=60, ai_risk="high")).ceiling
+    assert r.ceiling <= 2.0 * 60 - 25
 
 
 def test_unknown_ai_risk_cannot_pass():

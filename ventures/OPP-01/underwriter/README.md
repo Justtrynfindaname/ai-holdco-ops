@@ -18,11 +18,11 @@ Will raised the cap to $300k (quality over quantity) and asked for AI-disruption
 | low (system of record, payments, compliance, proprietary data, physical or regulated workflow) | 20% | 3.5x | standard |
 | medium (a feature AI agents or platforms could absorb) | 35% | 3.0x | lower ceiling |
 | unknown | 35% | 3.0x | cannot PASS until assessed |
-| high (a general model already does the core job: content, templates, proofreading, text-to-SQL, thin AI wrappers) | 50% | 2.0x | hard fail |
+| high (a general model already does the core job: content, templates, proofreading, text-to-SQL, thin AI wrappers) | 50% | 2.0x | priced in, CONDITIONAL at best (not excluded: disruption takes time) |
 
 `ai_risk_from_answers()` scores five questions into a level. The backtest of the old manual verdicts runs with `cap=125, ai_adjust=False`.
 
-Re-ranked on the new terms, none of the 33 listings is a live PASS or CONDITIONAL. The two former live conditionals fail: the WP form-to-CRM plugin drops to a $45.7k ceiling (medium risk), and the flyer templates are high risk. With a $300k cap, the target shifts toward low-AI-risk businesses: systems of record, payments, compliance, and AI-improvable service businesses.
+Re-ranked on the new terms, none of the 33 listings is a live PASS or CONDITIONAL. The two former live conditionals fail: the WP form-to-CRM plugin drops to a $45.7k ceiling (medium risk), and the flyer templates are high risk. (Later the same day Will said AI-exposed and AI-enabled businesses stay in scope because disruption takes time, so high risk is now priced in rather than excluded.) With a $300k cap, the target shifts toward low-AI-risk businesses: systems of record, payments, compliance, and AI-improvable service businesses.
 
 Every deal output shows the base case and the downside case side by side (downside cash and downside yield at the asking price), as Will asked on 2026-12-16. If a deal is financed with debt, the downside case must also cover debt service; that check gets added when a loan structure is proposed.
 
