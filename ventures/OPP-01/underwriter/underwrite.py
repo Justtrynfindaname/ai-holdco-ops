@@ -13,6 +13,10 @@ Method (all figures USD thousands, seller-stated unless verified):
   hard fails        : ask over cap, age < 2 yrs, one platform > 60% of
                       revenue, one customer > 15%, recurring < 70%,
                       ToS/regulatory flag, no positive stressed cash
+  AI risk           : low / medium / high / unknown sets the shock
+                      (20/35/50%) and multiple cap (3.5/3.0/2.0x); high
+                      is a hard fail; unknown cannot PASS. Default cap
+                      $300k (AUTH-16).
   verdict           : PASS        ceiling >= ask, no hard fail, recurring
                                   share stated
                       CONDITIONAL ceiling >= 80% of ask and no hard fail
@@ -38,6 +42,44 @@ STRESSED_YIELD_FLOOR = 0.15
 SHOCK = 0.20
 DEFAULT_MARGIN = 0.80  # used only when revenue is not stated
 CONDITIONAL_BAND = 0.80
+DEFAULT_CAP_K = 300.0  # AUTH-16, Will 2026-12-16
+
+# AI-disruption risk (Will, 2026-12-16: "very concerned about SaaS ... AI
+# disruption"). Each level sets the revenue shock and the SDE multiple cap.
+# high = a general model already does the core job (content, templates,
+# proofreading, text-to-SQL, thin AI wrappers): hard fail.
+# medium = a feature AI agents or platforms could absorb: deeper shock.
+# low = system of record, payments, compliance, proprietary data,
+# physical-world or regulated workflow: standard terms.
+# unknown = treated as medium and cannot PASS until assessed.
+AI_RISK_TERMS = {
+    "low": (0.20, 3.5),
+    "medium": (0.35, 3.0),
+    "unknown": (0.35, 3.0),
+    "high": (0.50, 2.0),
+}
+
+
+def ai_risk_from_answers(
+    core_output_is_generated_content: bool,
+    general_ai_does_core_job_today: bool,
+    system_of_record_or_proprietary_data: bool,
+    embedded_payments_compliance_or_integrations: bool,
+    revenue_declining: bool,
+) -> str:
+    """Score the five screening questions into low / medium / high."""
+    score = (
+        2 * core_output_is_generated_content
+        + 2 * general_ai_does_core_job_today
+        - system_of_record_or_proprietary_data
+        - embedded_payments_compliance_or_integrations
+        + revenue_declining
+    )
+    if score >= 3:
+        return "high"
+    if score >= 1:
+        return "medium"
+    return "low"
 
 
 @dataclass
@@ -54,6 +96,7 @@ class Deal:
     top_customer_share: float | None = None
     tos_flag: bool = False
     status: str = "live"  # live | sold | under_offer | offline
+    ai_risk: str = "unknown"  # low | medium | high | unknown
 
 
 @dataclass
@@ -71,14 +114,18 @@ class Result:
         return self.ceiling / self.deal.ask if self.deal.ask else 0.0
 
 
-def underwrite(deal: Deal, cap: float = 125.0) -> Result:
+def underwrite(deal: Deal, cap: float = DEFAULT_CAP_K, ai_adjust: bool = True) -> Result:
+    """ai_adjust=False reproduces the pre-2026-12-16 method (backtest only)."""
+    shock, multiple = (SHOCK, SDE_MULTIPLE_CAP)
+    if ai_adjust:
+        shock, multiple = AI_RISK_TERMS[deal.ai_risk]
     revenue = deal.revenue if deal.revenue else deal.sde / DEFAULT_MARGIN
     labor = deal.owner_hours * 52 * LABOR_RATE_K
     base = deal.sde - labor - MAINTENANCE_K
-    stressed = deal.sde - SHOCK * revenue - labor - MAINTENANCE_K
+    stressed = deal.sde - shock * revenue - labor - MAINTENANCE_K
     ceiling = (
         min(
-            SDE_MULTIPLE_CAP * deal.sde,
+            multiple * deal.sde,
             max(base, 0) / BASE_YIELD_FLOOR,
             max(stressed, 0) / STRESSED_YIELD_FLOOR,
         )
@@ -99,16 +146,23 @@ def underwrite(deal: Deal, cap: float = 125.0) -> Result:
         reasons.append(f"recurring {deal.recurring_share:.0%} < 70%")
     if deal.tos_flag:
         reasons.append("ToS / regulatory flag")
+    if ai_adjust and deal.ai_risk == "high":
+        reasons.append("high AI-disruption risk")
     if stressed <= 0:
         reasons.append("stressed cash <= 0")
 
     if reasons:
         verdict = "FAIL"
-    elif ceiling >= deal.ask and deal.recurring_share is not None:
+    elif ceiling >= deal.ask and deal.recurring_share is not None and not (
+        ai_adjust and deal.ai_risk == "unknown"
+    ):
         verdict = "PASS"
     elif ceiling >= deal.ask:
         verdict = "CONDITIONAL"
-        reasons.append("recurring share not stated")
+        if deal.recurring_share is None:
+            reasons.append("recurring share not stated")
+        if ai_adjust and deal.ai_risk == "unknown":
+            reasons.append("AI risk not assessed")
     elif ceiling >= CONDITIONAL_BAND * deal.ask:
         verdict = "CONDITIONAL"
         reasons.append(f"bid <= {ceiling:.1f}k vs ask {deal.ask:.0f}k")
@@ -150,23 +204,25 @@ def load_deals(path: str) -> list[tuple[Deal, str]]:
                 top_customer_share=_f(r["top_customer_share"]),
                 tos_flag=r["tos_flag"].strip().lower() == "y",
                 status=r["status"].strip() or "live",
+                ai_risk=(r.get("ai_risk") or "unknown").strip() or "unknown",
             )
             rows.append((deal, r["manual_verdict"].strip()))
     return rows
 
 
-def main(path: str, cap: float = 125.0) -> None:
+def main(path: str, cap: float = DEFAULT_CAP_K) -> None:
     results = [underwrite(d, cap) for d, _ in load_deals(path)]
     order = {"PASS": 0, "CONDITIONAL": 1, "FAIL": 2}
     results.sort(key=lambda r: (order[r.verdict], not r.available, -r.ceiling_to_ask))
-    print(f"{'verdict':<12}{'avail':<6}{'ask':>7}{'ceiling':>9}  deal")
+    print(f"{'verdict':<12}{'avail':<6}{'ask':>7}{'ceiling':>9}  {'ai_risk':<8}deal")
     for r in results:
         print(
             f"{r.verdict:<12}{'yes' if r.available else 'no':<6}"
-            f"{r.deal.ask:>7.0f}{r.ceiling:>9.1f}  {r.deal.deal_id} {r.deal.name}"
+            f"{r.deal.ask:>7.0f}{r.ceiling:>9.1f}  {r.deal.ai_risk:<8}"
+            f"{r.deal.deal_id} {r.deal.name}"
             f"  [{'; '.join(r.reasons)}]"
         )
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 125.0)
+    main(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else DEFAULT_CAP_K)

@@ -9,4 +9,19 @@ Ceiling = min(3.5x SDE, base cash / 25%, stressed cash / 15%) - $25k closing and
 
 Backtest 2026-12-16 on 33 listings the agents screened by hand (T-026, T-031, T-033): reproduces ChatGPT's T-028 figures to the cent, Claude's T-031 figures, and 32 of 33 manual verdicts (97%). The one disagreement: Flippa 12260023 (outsourcing SaaS, 48% margin) was called conditional in T-026, but under the stressed 15% floor added in T-028 its ceiling is about $60k against an $80k ask, so it fails. The engine is stricter than the early manual screen.
 
+## Update 2026-12-16: AUTH-16 cap $300k and AI-disruption risk
+
+Will raised the cap to $300k (quality over quantity) and asked for AI-disruption risk to be weighed in every screen. Each deal now carries `ai_risk`:
+
+| ai_risk | Revenue shock | SDE multiple cap | Effect |
+|---|---|---|---|
+| low (system of record, payments, compliance, proprietary data, physical or regulated workflow) | 20% | 3.5x | standard |
+| medium (a feature AI agents or platforms could absorb) | 35% | 3.0x | lower ceiling |
+| unknown | 35% | 3.0x | cannot PASS until assessed |
+| high (a general model already does the core job: content, templates, proofreading, text-to-SQL, thin AI wrappers) | 50% | 2.0x | hard fail |
+
+`ai_risk_from_answers()` scores five questions into a level. The backtest of the old manual verdicts runs with `cap=125, ai_adjust=False`.
+
+Re-ranked on the new terms, none of the 33 listings is a live PASS or CONDITIONAL. The two former live conditionals fail: the WP form-to-CRM plugin drops to a $45.7k ceiling (medium risk), and the flyer templates are high risk. With a $300k cap, the target shifts toward low-AI-risk businesses: systems of record, payments, compliance, and AI-improvable service businesses.
+
 All inputs are seller-stated. Nothing here is verified financial data.
