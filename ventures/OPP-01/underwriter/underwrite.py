@@ -14,11 +14,9 @@ Method (all figures USD thousands, seller-stated unless verified):
   hard fails        : ask over cap, age < 2 yrs, one platform > 60% of
                       revenue, one customer > 15%, recurring < 70%,
                       ToS/regulatory flag, no positive stressed cash
-  AI risk           : low / medium / high / unknown sets the shock
-                      (20/35/35%) and multiple cap (3.5/3.0/2.0x, high
-                      also needs a 3-yr payback on base cash); high
-                      and unknown cannot PASS (CONDITIONAL at best). Default cap
-                      $300k (AUTH-16).
+  AI risk           : rated low / medium / high / unknown and shown with
+                      an AI-downside ceiling (35% shock); informs the
+                      bid, does not change the verdict. Cap $300k.
   verdict           : PASS        ceiling >= ask, no hard fail, recurring
                                   share stated
                       CONDITIONAL ceiling >= 80% of ask and no hard fail
@@ -46,24 +44,11 @@ DEFAULT_MARGIN = 0.80  # used only when revenue is not stated
 CONDITIONAL_BAND = 0.80
 DEFAULT_CAP_K = 300.0  # AUTH-16, Will 2026-12-16
 
-# AI-disruption risk (Will, 2026-12-16: "very concerned about SaaS ... AI
-# disruption"). Each level sets the revenue shock and the SDE multiple cap.
-# high = a general model already does the core job (content, templates,
-# proofreading, text-to-SQL, thin AI wrappers). Not excluded (Will,
-# 2026-12-16: disruption takes time), but priced for it: 35% shock, 2.0x
-# SDE and a 3-year payback on base cash, and capped at CONDITIONAL so a
-# person reviews it.
-HIGH_RISK_PAYBACK_YEARS = 3.0
-# medium = a feature AI agents or platforms could absorb: deeper shock.
-# low = system of record, payments, compliance, proprietary data,
-# physical-world or regulated workflow: standard terms.
-# unknown = treated as medium and cannot PASS until assessed.
-AI_RISK_TERMS = {
-    "low": (0.20, 3.5),
-    "medium": (0.35, 3.0),
-    "unknown": (0.35, 3.0),
-    "high": (0.35, 2.0),
-}
+# AI-disruption risk (Will, 2026-12-16): screen every business on the normal
+# method, rate its AI risk (low / medium / high / unknown) and show an
+# AI-downside ceiling (35% revenue shock) next to the normal one. The rating
+# informs the write-up and the bid; it does not change the verdict.
+AI_DOWNSIDE_SHOCK = 0.35
 
 
 def ai_risk_from_answers(
@@ -114,6 +99,7 @@ class Result:
     verdict: str
     reasons: list[str] = field(default_factory=list)
     available: bool = True
+    ai_downside_ceiling: float = 0.0
 
     @property
     def downside_yield_at_ask(self) -> float:
@@ -125,24 +111,26 @@ class Result:
         return self.ceiling / self.deal.ask if self.deal.ask else 0.0
 
 
-def underwrite(deal: Deal, cap: float = DEFAULT_CAP_K, ai_adjust: bool = True) -> Result:
-    """ai_adjust=False reproduces the pre-2026-12-16 method (backtest only)."""
-    shock, multiple = (SHOCK, SDE_MULTIPLE_CAP)
-    if ai_adjust:
-        shock, multiple = AI_RISK_TERMS[deal.ai_risk]
+def _ceiling(sde: float, base: float, stressed: float) -> float:
+    return max(
+        min(
+            SDE_MULTIPLE_CAP * sde,
+            max(base, 0) / BASE_YIELD_FLOOR,
+            max(stressed, 0) / STRESSED_YIELD_FLOOR,
+        )
+        - CLOSING_RESERVE_K,
+        0.0,
+    )
+
+
+def underwrite(deal: Deal, cap: float = DEFAULT_CAP_K) -> Result:
     revenue = deal.revenue if deal.revenue else deal.sde / DEFAULT_MARGIN
     labor = deal.owner_hours * 52 * LABOR_RATE_K
     base = deal.sde - labor - MAINTENANCE_K
-    stressed = deal.sde - shock * revenue - labor - MAINTENANCE_K
-    limits = [
-        multiple * deal.sde,
-        max(base, 0) / BASE_YIELD_FLOOR,
-        max(stressed, 0) / STRESSED_YIELD_FLOOR,
-    ]
-    if ai_adjust and deal.ai_risk == "high":
-        limits.append(HIGH_RISK_PAYBACK_YEARS * max(base, 0))
-    ceiling = min(limits) - CLOSING_RESERVE_K
-    ceiling = max(ceiling, 0.0)
+    stressed = deal.sde - SHOCK * revenue - labor - MAINTENANCE_K
+    ceiling = _ceiling(deal.sde, base, stressed)
+    ai_stressed = deal.sde - AI_DOWNSIDE_SHOCK * revenue - labor - MAINTENANCE_K
+    ai_ceiling = _ceiling(deal.sde, base, ai_stressed)
 
     reasons: list[str] = []
     if deal.ask > cap:
@@ -162,18 +150,11 @@ def underwrite(deal: Deal, cap: float = DEFAULT_CAP_K, ai_adjust: bool = True) -
 
     if reasons:
         verdict = "FAIL"
-    elif ceiling >= deal.ask and deal.recurring_share is not None and not (
-        ai_adjust and deal.ai_risk in ("unknown", "high")
-    ):
+    elif ceiling >= deal.ask and deal.recurring_share is not None:
         verdict = "PASS"
     elif ceiling >= deal.ask:
         verdict = "CONDITIONAL"
-        if deal.recurring_share is None:
-            reasons.append("recurring share not stated")
-        if ai_adjust and deal.ai_risk == "unknown":
-            reasons.append("AI risk not assessed")
-        if ai_adjust and deal.ai_risk == "high":
-            reasons.append("high AI risk: 35% shock, 2.0x, 3-yr payback")
+        reasons.append("recurring share not stated")
     elif ceiling >= CONDITIONAL_BAND * deal.ask:
         verdict = "CONDITIONAL"
         reasons.append(f"bid <= {ceiling:.1f}k vs ask {deal.ask:.0f}k")
@@ -189,6 +170,7 @@ def underwrite(deal: Deal, cap: float = DEFAULT_CAP_K, ai_adjust: bool = True) -
         verdict=verdict,
         reasons=reasons,
         available=deal.status == "live",
+        ai_downside_ceiling=round(ai_ceiling, 2),
     )
 
 
@@ -227,13 +209,13 @@ def main(path: str, cap: float = DEFAULT_CAP_K) -> None:
     results.sort(key=lambda r: (order[r.verdict], not r.available, -r.ceiling_to_ask))
     print(
         f"{'verdict':<12}{'avail':<6}{'ask':>7}{'ceiling':>9}{'base':>7}{'downside':>9}"
-        f"{'dn_yield':>9}  {'ai_risk':<8}deal"
+        f"{'dn_yield':>9}{'ai_ceil':>8}  {'ai_risk':<8}deal"
     )
     for r in results:
         print(
             f"{r.verdict:<12}{'yes' if r.available else 'no':<6}"
             f"{r.deal.ask:>7.0f}{r.ceiling:>9.1f}{r.base_cash:>7.1f}{r.stressed_cash:>9.1f}"
-            f"{r.downside_yield_at_ask:>9.0%}  {r.deal.ai_risk:<8}"
+            f"{r.downside_yield_at_ask:>9.0%}{r.ai_downside_ceiling:>8.1f}  {r.deal.ai_risk:<8}"
             f"{r.deal.deal_id} {r.deal.name}"
             f"  [{'; '.join(r.reasons)}]"
         )
