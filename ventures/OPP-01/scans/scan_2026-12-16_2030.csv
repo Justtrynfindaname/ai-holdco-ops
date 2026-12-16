@@ -1,0 +1,6 @@
+deal_id,name,ask_k,sde_k,revenue_k,owner_hours,age_years,recurring_share,top_platform_share,top_customer_share,tos_flag,status,manual_verdict,source,ai_risk
+SDH-1216-2,Phone number validation/DNC/litigator-check SaaS (prepaid credits; ask not public),1,452.3,565.4,2,4,,,0.05,n,live,,SMB Deal Hunter 12/16 (off-market),low
+SDH-1216-1,Commercial painting VA (owner out of day-to-day; ask not public),1,1300,6500,10,32,,,,n,live,,SMB Deal Hunter 12/16 (off-market),low
+SDH-1216-3,3-location barbershop MA (owner still cuts hair; ask not public),1,720,1600,40,16,,,,n,live,,SMB Deal Hunter 12/16 (off-market),low
+SDH-1216-4,Transmission repair franchise FL (owner covers front desk; ask not public),1,275,1100,40,13,,,,n,live,,SMB Deal Hunter 12/16 (off-market),low
+SDH-1216-5,Barcode + access-control reseller SoCal (90-95% repeat; ask not public),1,450,3000,30,20,,,,n,live,,SMB Deal Hunter 12/16 (off-market),low

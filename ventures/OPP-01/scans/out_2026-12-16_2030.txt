@@ -1,0 +1,6 @@
+verdict     avail     ask  ceiling   base downside dn_yield ai_ceil  ai_risk deal
+CONDITIONAL yes         1   1921.7  612.0    292.0    1123%   321.7  low     SDH-1216-3 3-location barbershop MA (owner still cuts hair; ask not public)  [recurring share not stated]
+CONDITIONAL yes         1   1558.0  443.1    330.0    1269%  1558.0  low     SDH-1216-2 Phone number validation/DNC/litigator-check SaaS (prepaid credits; ask not public)  [recurring share not stated]
+FAIL        yes         1      0.0 1270.0    -30.0    -115%     0.0  low     SDH-1216-1 Commercial painting VA (owner out of day-to-day; ask not public)  [stressed cash <= 0]
+FAIL        yes         1      0.0  167.0    -53.0    -204%     0.0  low     SDH-1216-4 Transmission repair franchise FL (owner covers front desk; ask not public)  [stressed cash <= 0]
+FAIL        yes         1      0.0  368.0   -232.0    -892%     0.0  low     SDH-1216-5 Barcode + access-control reseller SoCal (90-95% repeat; ask not public)  [stressed cash <= 0]
