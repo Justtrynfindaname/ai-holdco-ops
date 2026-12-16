@@ -1,0 +1,34 @@
+deal_id,name,ask_k,sde_k,revenue_k,owner_hours,age_years,recurring_share,top_platform_share,top_customer_share,tos_flag,status,manual_verdict,source
+ACQ-ox7klkm0w4,Proofreading/broken-link B2B SaaS,150,49,64.4,3,6.6,,,,n,live,FAIL,T-026 (fails on price; ceiling 123.8)
+FL-12260023,Outsourcing SaaS 48% margin,80,42,87.5,3,10,,,,n,live,CONDITIONAL,T-026
+FL-12300683,B2B form builder,65,42,,3,7,1.0,,,n,offline,PASS,T-026 (would have passed; offline)
+FL-11160670,SurveyFunnel,75,42,,2,8,1.0,,,n,sold,PASS,T-026 (would have passed; sold)
+EF-96756,Amazon seller marketing SaaS,108.5,38.8,,3,,,0.9,,n,live,FAIL,T-026 Amazon dependence
+EF-91852,EU Amazon sourcing SaaS,148.9,49.6,,3,,,0.9,,n,live,FAIL,T-026 Amazon dependence
+EF-84353,Developer education site (ads),96.2,53.4,,3,,0.1,,,n,live,FAIL,T-026 ad revenue
+FL-14387997,Amazon author review SaaS,86.3,47,,3,1.5,,0.9,,y,live,FAIL,T-026 <2 yrs + policy risk
+FL-14338888,AI lead gen SaaS,80,76,,3,0.7,,,,n,live,FAIL,T-026 8 months old
+IC-linkedin,LinkedIn automation SaaS,30,0.1,,3,,,,,y,live,FAIL,T-026 ToS risk
+FL-13555723,WP form-to-CRM plugin,80,35.5,37.4,3,13,1.0,,,n,live,CONDITIONAL,T-031 (bid <=~70)
+QL-18789473,Flyer template subscription sites,120,56.6,77.0,3,15,,,,n,live,CONDITIONAL,T-031 (cap-bound)
+QL-18830374,Agency invoicing SaaS,85,35.8,45.8,3,2.2,1.0,,,n,under_offer,CONDITIONAL,T-031 backup (under offer)
+ACQ-1ivu6r0lh5,AI text-to-SQL,150,42.5,,3,5,,,,n,live,FAIL,T-031
+QL-18830803,Shop-floor manufacturing software,175,62.1,,5,14,,,0.3,n,live,FAIL,T-031
+QL-18829163,Performance management SaaS,149,49.1,,3,,,,,n,sold,FAIL,T-031
+QL-18085577,Sheets bank import add-on,40,18.6,,3,,,0.94,0.94,n,under_offer,FAIL,T-031
+ACQ-20oo6folv6,Job leads for home service pros,100,12.9,,3,1,,,,y,live,FAIL,T-031
+ACQ-6nvlw00und,Remote sales job board,103.5,26.9,,3,1,,,,n,live,FAIL,T-031
+ACQ-2cv26mv0uj,AI performance management,275,38,,3,7,,,,n,live,FAIL,T-031
+FL-13972441,AI cloud architecture tool,199,70.8,,30,,,,,n,live,FAIL,T-031
+FL-12354774,Event photo sharing,65,18,,3,,,,,n,live,FAIL,T-031
+FL-12258905,AI interview screening,75,18,,3,,,,,n,live,FAIL,T-031
+FL-14407429,Lottery number software,79,24,,3,,,,,y,live,FAIL,T-031
+FL-11871480,AI analytics,109,9.6,,3,,,,,n,live,FAIL,T-031
+FL-13438355,Kenya fintech bundle,140,91.2,,3,,,,,y,live,FAIL,T-031
+IC-104723,EU Amazon seller SaaS,89,33.6,,3,,,0.9,,n,live,FAIL,T-031
+IC-112570,Apify actors portfolio,60,28,,3,1,,1.0,,n,live,FAIL,T-031
+MI-review,Review-exchange SaaS,95,6,,3,,,,,n,sold,FAIL,T-031
+TM-rubix,Rubix Shopify 3-app portfolio (TTM basis),180,33.3,,3,,,1.0,,n,live,FAIL,T-033 (watchlist)
+TM-locally,Shopify local feed app,55,13.4,,3,,,1.0,,n,live,FAIL,T-033
+TM-aiseo,Shopify AI SEO app,25,6.7,,3,,,1.0,,n,live,FAIL,T-033
+TM-mergify,Mergify,645,150,,3,,,,,n,live,FAIL,T-033
