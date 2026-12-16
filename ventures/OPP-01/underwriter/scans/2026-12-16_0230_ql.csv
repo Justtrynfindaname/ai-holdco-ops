@@ -1,0 +1,22 @@
+deal_id,name,ask_k,sde_k,revenue_k,owner_hours,age_years,recurring_share,top_platform_share,top_customer_share,tos_flag,status,manual_verdict,source,ai_risk
+QL-cpr,Free CPR/first-aid training content site (14 yr),287.5,72.1,74.3,,14,,,,n,live,,QL index 12/15,high
+QL-fbasun,Amazon FBA sunglass accessories,298.2,93.2,365.9,,,,1.0,,n,live,,QL index 12/15,low
+QL-cbd,Shopify CBD brand (10 yr),300,159.1,246.0,,10,,,,n,live,,QL index 12/15,low
+QL-pool,Amazon FBA inflatable pool brand,270.5,180.3,1008.9,,,,1.0,,n,live,,QL index 12/15,low
+QL-dtc195,DTC ecommerce at 1.95x,266.2,136.5,935.7,,,,,,n,live,,QL index 12/15,low
+QL-watch,Shopify watch accessory brand (7 yr),250,89.5,435.0,,7,,,,n,live,,QL index 12/15,low
+QL-wedding,13 wedding content sites,250,82.9,100.6,,,,,,n,live,,QL index 12/15,high
+QL-18830217,Education/software-review content portfolio,250,90.3,113.9,,,,,,n,live,,QL 18830217,high
+QL-deskmat,Gaming desk mat brand (5 yr),250,115.2,649.4,,5,,,,n,live,,QL index 12/15,low
+QL-17350361,Career coaching brand,247,195.0,524.9,,,,,,n,live,,QL 17350361,medium
+QL-18830963,Webinar B2B lead-gen coaching membership,239,78.9,263.1,,,,,,n,live,,QL 18830963,medium
+QL-18831101,Two-brand Amazon FBA,235,78.5,468.6,,,,1.0,,n,live,,QL 18831101,low
+QL-38636,DTC wellness/supplement brand,234,80.8,244.0,,,,,,n,live,,QL 38636,low
+QL-16242064,Fashion blog 2.4M visitors/yr,225,128.4,148.3,,,,,,n,live,,QL 16242064,high
+QL-18829448,78-yr-old feather ecommerce brand,200,155.5,267.1,,78,,,,n,live,,QL 18829448,low
+QL-contentsaas,Content automation SaaS portfolio,190,122.8,177.5,,,,,,n,live,,QL index 12/15,high
+QL-18830561,Fertility coaching business,180,140.2,210.1,,,,,,n,live,,QL 18830561,medium
+QL-18830803,Industrial B2B software,175,62.1,70.8,,,,,0.25,n,live,,QL 18830803 (5 customers),low
+QL-perfsaas,Performance management SaaS (28 customers),149,49.1,193.9,,,,,,n,live,,QL index 12/15,medium
+QL-hvac,Washable HVAC filter brand,150,57.5,125.2,,,,,,n,live,,QL index 12/15,low
+QL-sub6,6-yr subscription ecommerce,125,38.9,116.8,,6,,,,n,live,,QL index 12/15,low
