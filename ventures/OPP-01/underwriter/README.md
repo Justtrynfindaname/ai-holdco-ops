@@ -24,4 +24,6 @@ Will raised the cap to $300k (quality over quantity) and asked for AI-disruption
 
 Re-ranked on the new terms, none of the 33 listings is a live PASS or CONDITIONAL. The two former live conditionals fail: the WP form-to-CRM plugin drops to a $45.7k ceiling (medium risk), and the flyer templates are high risk. With a $300k cap, the target shifts toward low-AI-risk businesses: systems of record, payments, compliance, and AI-improvable service businesses.
 
+Every deal output shows the base case and the downside case side by side (downside cash and downside yield at the asking price), as Will asked on 2026-12-16. If a deal is financed with debt, the downside case must also cover debt service; that check gets added when a loan structure is proposed.
+
 All inputs are seller-stated. Nothing here is verified financial data.

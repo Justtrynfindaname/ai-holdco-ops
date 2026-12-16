@@ -6,8 +6,9 @@ deterministic function, so every listing is judged the same way and a scan
 
 Method (all figures USD thousands, seller-stated unless verified):
   transferable cash = SDE - owner hours * 52 * labor rate - maintenance
-  stressed cash     = (SDE - shock * revenue) - labor - maintenance
-                      (revenue falls, costs stay fixed)
+  downside cash     = (SDE - shock * revenue) - labor - maintenance
+                      (revenue falls, costs stay fixed; shown on every
+                      deal with its yield at the asking price)
   bid ceiling       = min(3.5 x SDE, base cash / 25%, stressed cash / 15%)
                       - closing and reserve
   hard fails        : ask over cap, age < 2 yrs, one platform > 60% of
@@ -108,6 +109,11 @@ class Result:
     verdict: str
     reasons: list[str] = field(default_factory=list)
     available: bool = True
+
+    @property
+    def downside_yield_at_ask(self) -> float:
+        """Downside-case cash yield if bought at the asking price, all in."""
+        return self.stressed_cash / (self.deal.ask + CLOSING_RESERVE_K)
 
     @property
     def ceiling_to_ask(self) -> float:
@@ -214,11 +220,15 @@ def main(path: str, cap: float = DEFAULT_CAP_K) -> None:
     results = [underwrite(d, cap) for d, _ in load_deals(path)]
     order = {"PASS": 0, "CONDITIONAL": 1, "FAIL": 2}
     results.sort(key=lambda r: (order[r.verdict], not r.available, -r.ceiling_to_ask))
-    print(f"{'verdict':<12}{'avail':<6}{'ask':>7}{'ceiling':>9}  {'ai_risk':<8}deal")
+    print(
+        f"{'verdict':<12}{'avail':<6}{'ask':>7}{'ceiling':>9}{'base':>7}{'downside':>9}"
+        f"{'dn_yield':>9}  {'ai_risk':<8}deal"
+    )
     for r in results:
         print(
             f"{r.verdict:<12}{'yes' if r.available else 'no':<6}"
-            f"{r.deal.ask:>7.0f}{r.ceiling:>9.1f}  {r.deal.ai_risk:<8}"
+            f"{r.deal.ask:>7.0f}{r.ceiling:>9.1f}{r.base_cash:>7.1f}{r.stressed_cash:>9.1f}"
+            f"{r.downside_yield_at_ask:>9.0%}  {r.deal.ai_risk:<8}"
             f"{r.deal.deal_id} {r.deal.name}"
             f"  [{'; '.join(r.reasons)}]"
         )
