@@ -1,9 +1,9 @@
 verdict     avail     ask  ceiling   base downside dn_yield ai_ceil  ai_risk deal
 PASS        no         65     95.8   30.2     19.7      22%    53.8  medium  FL-12300683 B2B form builder  []
 PASS        no         75    106.2   32.8     22.3      22%    71.2  medium  FL-11160670 SurveyFunnel  []
-CONDITIONAL yes       120    154.2   44.8     29.4      20%    94.0  high    QL-18789473 Flyer template subscription sites  [recurring share not stated]
-CONDITIONAL yes        80     69.8   23.7     16.2      15%    45.7  medium  FL-13555723 WP form-to-CRM plugin  [bid <= 69.8k vs ask 80k]
 CONDITIONAL yes       150    123.8   37.2     24.3      14%    72.7  high    ACQ-ox7klkm0w4 Proofreading/broken-link B2B SaaS  [bid <= 123.8k vs ask 150k]
+CONDITIONAL no        120    154.2   44.8     29.4      20%    94.0  high    QL-18789473 Flyer template subscription sites  [recurring share not stated]
+CONDITIONAL no         80     69.8   23.7     16.2      15%    45.7  medium  FL-13555723 WP form-to-CRM plugin  [bid <= 69.8k vs ask 80k]
 CONDITIONAL no         85     71.0   24.0     14.8      13%    28.1  low     QL-18830374 Agency invoicing SaaS  [bid <= 71.0k vs ask 85k]
 CONDITIONAL no        149    124.2   37.3     25.0      14%    80.5  medium  QL-18829163 Performance management SaaS  [bid <= 124.2k vs ask 149k]
 FAIL        yes        80    231.8   64.2     45.2      43%   181.3  medium  FL-14338888 AI lead gen SaaS  [age 0.7 yrs < 2]

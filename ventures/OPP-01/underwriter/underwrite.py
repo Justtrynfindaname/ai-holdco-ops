@@ -86,7 +86,7 @@ class Deal:
     top_platform_share: float | None = None
     top_customer_share: float | None = None
     tos_flag: bool = False
-    status: str = "live"  # live | sold | under_offer | offline
+    status: str = "live"  # live | sold | under_offer | offline | owner_passed
     ai_risk: str = "unknown"  # low | medium | high | unknown
 
 

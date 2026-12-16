@@ -9,8 +9,8 @@ EF-84353,Developer education site (ads),96.2,53.4,,3,,0.1,,,n,live,FAIL,T-026 ad
 FL-14387997,Amazon author review SaaS,86.3,47,,3,1.5,,0.9,,y,live,FAIL,T-026 <2 yrs + policy risk,medium
 FL-14338888,AI lead gen SaaS,80,76,,3,0.7,,,,n,live,FAIL,T-026 8 months old,medium
 IC-linkedin,LinkedIn automation SaaS,30,0.1,,3,,,,,y,live,FAIL,T-026 ToS risk,medium
-FL-13555723,WP form-to-CRM plugin,80,35.5,37.4,3,13,1.0,,,n,live,CONDITIONAL,T-031 (bid <=~70),medium
-QL-18789473,Flyer template subscription sites,120,56.6,77.0,3,15,,,,n,live,CONDITIONAL,T-031 (cap-bound),high
+FL-13555723,WP form-to-CRM plugin,80,35.5,37.4,3,13,1.0,,,n,owner_passed,CONDITIONAL,T-031 (bid <=~70),medium
+QL-18789473,Flyer template subscription sites,120,56.6,77.0,3,15,,,,n,owner_passed,CONDITIONAL,T-031 (cap-bound),high
 QL-18830374,Agency invoicing SaaS,85,35.8,45.8,3,2.2,1.0,,,n,under_offer,CONDITIONAL,T-031 backup (under offer),low
 ACQ-1ivu6r0lh5,AI text-to-SQL,150,42.5,,3,5,,,,n,live,FAIL,T-031,high
 QL-18830803,Shop-floor manufacturing software,175,62.1,,5,14,,,0.3,n,live,FAIL,T-031,low
