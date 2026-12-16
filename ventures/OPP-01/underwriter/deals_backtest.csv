@@ -32,21 +32,21 @@ TM-rubix,Rubix Shopify 3-app portfolio (TTM basis),180,33.3,,3,,,1.0,,n,live,FAI
 TM-locally,Shopify local feed app,55,13.4,,3,,,1.0,,n,live,FAIL,T-033,medium
 TM-aiseo,Shopify AI SEO app,25,6.7,,3,,,1.0,,n,live,FAIL,T-033,high
 TM-mergify,Mergify,645,150,,3,,,,,n,live,FAIL,T-033,low
-TM-car-dealer-tracker,Car Dealer Tracker B2B app (RevenueCat verified),119,16.7,19.7,,1.4,1.0,0.9,,n,live,,TrustMRR 12/16,medium
-TM-dealrun,Deal Run RE wholesaler deal app (Stripe),50,7.9,22,,0.7,1.0,,,n,live,,TrustMRR 12/16,high
-TM-miria-ai,Miria AI expert-twin chatbots (Stripe),50,17.5,51.4,,1.1,1.0,,,n,live,,TrustMRR 12/16,high
-TM-lumabar,lumabar Windows taskbar one-time $5.99 (Polar),35,21,26,,0.2,0,,,n,live,,TrustMRR 12/16,medium
-TM-aqib-javed,Aqib Javed productivity,8,14.4,18,,0.5,1.0,,,n,live,,TrustMRR 12/16 (age assumed),medium
-TM-scribbble,Scribbble productivity,13,3.2,4.1,,0.5,1.0,,,n,live,,TrustMRR 12/16 (age assumed),medium
-TM-drake,Drake AI,15,9.6,12,,0.5,1.0,,,n,live,,TrustMRR 12/16 (age assumed),high
-TM-cutugc,CutUGC AI UGC,370,74.9,93.6,,0.5,1.0,,,n,live,,TrustMRR 12/16 (age assumed),high
-TM-scalemock,ScaleMock AI,4,0.7,0.9,,0.5,1.0,,,n,live,,TrustMRR 12/16 (age assumed),high
-TM-pace,Pace AI,1.5,0.7,0.8,,0.5,1.0,,,n,live,,TrustMRR 12/16 (age assumed),high
-FL-14991874,AI IELTS SaaS,44.85,9.0,12.1,,2,1.0,,,n,live,,Flippa newest 12/16,high
-FL-15279552,XCalSync,2,1.06,1.32,,2,1.0,,,n,live,,Flippa newest 12/16,medium
-FL-15286862,TickPoint (loss-making),7.9,-14.9,,,0.5,,,,n,live,,Flippa newest 12/16,medium
-EF-93383,YouTube entertainment channel,258.1,151.8,,,1,0,1.0,,n,live,,Empire Flippers new,medium
-EF-99101,Medical Amazon FBA,161.7,62.2,,,7,0,1.0,,n,live,,Empire Flippers new,low
-EF-99076,Cleaning products FBA+ecom,59.3,23.7,,,6,0,1.0,,n,live,,Empire Flippers new,low
-EF-96058,Tobacco accessories affiliate,734.5,250.3,,,3,0,,,n,live,,Empire Flippers new,medium
-EF-98510,Jewelry ecommerce,1558.4,623.4,,,7,0,,,n,live,,Empire Flippers new,low
+TM-car-dealer-tracker,Car Dealer Tracker B2B app (RevenueCat verified),119,16.7,19.7,,1.4,1.0,0.9,,n,live,FAIL,TrustMRR 12/16,medium
+TM-dealrun,Deal Run RE wholesaler deal app (Stripe),50,7.9,22,,0.7,1.0,,,n,live,FAIL,TrustMRR 12/16,high
+TM-miria-ai,Miria AI expert-twin chatbots (Stripe),50,17.5,51.4,,1.1,1.0,,,n,live,FAIL,TrustMRR 12/16,high
+TM-lumabar,lumabar Windows taskbar one-time $5.99 (Polar),35,21,26,,0.2,0,,,n,live,FAIL,TrustMRR 12/16,medium
+TM-aqib-javed,Aqib Javed productivity,8,14.4,18,,0.5,1.0,,,n,live,FAIL,TrustMRR 12/16 (age assumed),medium
+TM-scribbble,Scribbble productivity,13,3.2,4.1,,0.5,1.0,,,n,live,FAIL,TrustMRR 12/16 (age assumed),medium
+TM-drake,Drake AI,15,9.6,12,,0.5,1.0,,,n,live,FAIL,TrustMRR 12/16 (age assumed),high
+TM-cutugc,CutUGC AI UGC,370,74.9,93.6,,0.5,1.0,,,n,live,FAIL,TrustMRR 12/16 (age assumed),high
+TM-scalemock,ScaleMock AI,4,0.7,0.9,,0.5,1.0,,,n,live,FAIL,TrustMRR 12/16 (age assumed),high
+TM-pace,Pace AI,1.5,0.7,0.8,,0.5,1.0,,,n,live,FAIL,TrustMRR 12/16 (age assumed),high
+FL-14991874,AI IELTS SaaS,44.85,9.0,12.1,,2,1.0,,,n,live,FAIL,Flippa newest 12/16,high
+FL-15279552,XCalSync,2,1.06,1.32,,2,1.0,,,n,live,FAIL,Flippa newest 12/16,medium
+FL-15286862,TickPoint (loss-making),7.9,-14.9,,,0.5,,,,n,live,FAIL,Flippa newest 12/16,medium
+EF-93383,YouTube entertainment channel,258.1,151.8,,,1,0,1.0,,n,live,FAIL,Empire Flippers new,medium
+EF-99101,Medical Amazon FBA,161.7,62.2,,,7,0,1.0,,n,live,FAIL,Empire Flippers new,low
+EF-99076,Cleaning products FBA+ecom,59.3,23.7,,,6,0,1.0,,n,live,FAIL,Empire Flippers new,low
+EF-96058,Tobacco accessories affiliate,734.5,250.3,,,3,0,,,n,live,FAIL,Empire Flippers new,medium
+EF-98510,Jewelry ecommerce,1558.4,623.4,,,7,0,,,n,live,FAIL,Empire Flippers new,low
