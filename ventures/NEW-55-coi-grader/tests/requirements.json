@@ -1,0 +1,7 @@
+{"required_coverages": ["general_liability", "auto", "workers_comp"],
+ "additional_insured_on": ["general_liability"],
+ "waiver_on": ["general_liability", "workers_comp"],
+ "min_limits": {"each_occurrence": 1000000, "general_aggregate": 2000000,
+                "combined_single": 1000000, "el_each_accident": 1000000},
+ "certificate_holder": "Sample Property Management",
+ "expiry_warning_days": 30}

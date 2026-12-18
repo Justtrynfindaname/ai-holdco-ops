@@ -1,0 +1,13 @@
+CERTIFICATE OF LIABILITY INSURANCE                         DATE (MM/DD/YYYY) 03/02/2026
+PRODUCER                                   CONTACT NAME: Sample Agency
+INSURED
+   Acme Plumbing LLC
+   100 Main St, Phoenix AZ 85001
+COVERAGES
+TYPE OF INSURANCE              ADDL SUBR  POLICY NUMBER     POLICY EFF  POLICY EXP   LIMITS
+COMMERCIAL GENERAL LIABILITY     Y    Y   GLP-1234567       03/01/2026  03/01/2027   EACH OCCURRENCE   $ 1,000,000
+                                                                                     GEN'L AGGREGATE   $ 2,000,000
+AUTOMOBILE LIABILITY             N    N   CAP-7654321       01/15/2026  01/15/2027   COMBINED SINGLE LIMIT $ 1,000,000
+WORKERS COMPENSATION             N    Y   WC-5550001        12/31/2025  12/31/2026   E.L. EACH ACCIDENT $ 500,000
+CERTIFICATE HOLDER
+   Sample Property Management Inc
