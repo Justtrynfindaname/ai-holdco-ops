@@ -1,6 +1,7 @@
 verdict     avail     ask  ceiling   base downside dn_yield ai_ceil  ai_risk deal
 PASS        no         65     95.8   30.2     19.7      22%    53.8  medium  FL-12300683 B2B form builder  []
 PASS        no         75    106.2   32.8     22.3      22%    71.2  medium  FL-11160670 SurveyFunnel  []
+CONDITIONAL yes       295    248.3  101.0     41.0      13%     0.0  medium  FL-14872186 Hands-Off LLC formation service non-US founders (Flippa vetted)  [bid <= 248.3k vs ask 295k]
 CONDITIONAL yes       150    123.8   37.2     24.3      14%    72.7  high    ACQ-ox7klkm0w4 Proofreading/broken-link B2B SaaS  [bid <= 123.8k vs ask 150k]
 CONDITIONAL no        120    154.2   44.8     29.4      20%    94.0  high    QL-18789473 Flyer template subscription sites  [recurring share not stated]
 CONDITIONAL no         80     69.8   23.7     16.2      15%    45.7  medium  FL-13555723 WP form-to-CRM plugin  [bid <= 69.8k vs ask 80k]
@@ -30,5 +31,6 @@ FAIL        yes        75      0.0    6.2      1.7       2%     0.0  high    FL-
 FAIL        yes       109      0.0   -2.2     -4.6      -3%     0.0  high    FL-11871480 AI analytics  [stressed cash <= 0]
 FAIL        yes        55      0.0    1.6     -1.8      -2%     0.0  medium  TM-locally Shopify local feed app  [platform 100% > 60%; stressed cash <= 0]
 FAIL        yes        25      0.0   -5.1     -6.8     -14%     0.0  high    TM-aiseo Shopify AI SEO app  [platform 100% > 60%; stressed cash <= 0]
+FAIL        yes       125      0.0   85.0    -14.2      -9%     0.0  high    ACQ-e2giysrr77 LATAM US formation service (Acquire)  [stressed cash <= 0]
 FAIL        no         40      0.0    6.8      2.1       3%     0.0  medium  QL-18085577 Sheets bank import add-on  [platform 94% > 60%; customer 94% > 15%]
 FAIL        no         95      0.0   -5.8     -7.3      -6%     0.0  medium  MI-review Review-exchange SaaS  [stressed cash <= 0]

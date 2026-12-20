@@ -32,3 +32,5 @@ TM-rubix,Rubix Shopify 3-app portfolio (TTM basis),180,33.3,,3,,,1.0,,n,live,FAI
 TM-locally,Shopify local feed app,55,13.4,,3,,,1.0,,n,live,FAIL,T-033,medium
 TM-aiseo,Shopify AI SEO app,25,6.7,,3,,,1.0,,n,live,FAIL,T-033,high
 TM-mergify,Mergify,645,150,,3,,,,,n,live,FAIL,T-033,low
+ACQ-e2giysrr77,LATAM US formation service (Acquire),125,115,496,10,4,,,,n,live,,T-067 12/20,high
+FL-14872186,Hands-Off LLC formation service non-US founders (Flippa vetted),295,131,300,10,4,0.95,,,n,live,,T-068 12/20,medium
