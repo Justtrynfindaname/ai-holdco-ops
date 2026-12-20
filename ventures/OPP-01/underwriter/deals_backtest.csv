@@ -34,3 +34,10 @@ TM-aiseo,Shopify AI SEO app,25,6.7,,3,,,1.0,,n,live,FAIL,T-033,high
 TM-mergify,Mergify,645,150,,3,,,,,n,live,FAIL,T-033,low
 ACQ-e2giysrr77,LATAM US formation service (Acquire),125,115,496,10,4,,,,n,live,,T-067 12/20,high
 FL-14872186,Hands-Off LLC formation service non-US founders (Flippa vetted),295,131,300,10,4,0.95,,,n,live,,T-068 12/20,medium
+ACQ-1220-cre,CRE prospecting/site-selection SaaS (Acquire alert),567,50,305,10,,,,,n,live,,T-069 12/20,medium
+ACQ-1220-socmod,AI social comment/DM moderator (Acquire alert),398,101.5,144.3,5,,,0.9,,n,live,,T-069 12/20,high
+ACQ-1220-upwork,Done-for-you Upwork bidding agency (Acquire alert),386,60.4,420.7,20,,,1.0,,y,live,,T-069 12/20,high
+ACQ-1220-adtrack,Ad conversion tracking SaaS Meta/Google/TikTok 342 customers (Acquire alert),250,56,69.6,5,,,,,n,live,,T-069 12/20,medium
+ACQ-1220-patio,Outdoor living Shopify retailer (Acquire alert),59.7,21.3,41.3,10,,0,,,n,live,,T-069 12/20,medium
+TM-directroles,DirectRoles job-seeker auto-apply subscription (Whop; founded 7/2026),115,190,272,10,0.4,0.9,1.0,,y,live,,T-069 12/20,high
+TM-pdf-vault,PDF Vault PLR business-in-a-box (founded 3/2026),65,85,90,10,0.8,0.35,,,y,live,,T-069 12/20,high
