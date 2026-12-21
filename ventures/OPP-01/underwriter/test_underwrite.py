@@ -39,7 +39,8 @@ def test_t031_flyer_cap_bound():
 
 def test_backtest_verdict_agreement():
     """Manual verdicts predate AUTH-16 and the AI factor: compare on old terms."""
-    rows = load_deals(str(HERE / "deals_backtest.csv"))
+    # Listings added after the backtest have no manual verdict to compare with.
+    rows = [(d, v) for d, v in load_deals(str(HERE / "deals_backtest.csv")) if v]
     old = lambda d: underwrite(d, cap=125).verdict
     mismatches = [(d.deal_id, expected, old(d)) for d, expected in rows if old(d) != expected]
     agreement = 1 - len(mismatches) / len(rows)
