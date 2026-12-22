@@ -78,6 +78,15 @@ DEALS = [
     LeveredDeal("Testing lab: figures as stated", 1600, 441, 673, 0, 0.888),
     LeveredDeal("Testing lab: + $90k manager", 1600, 441, 673, 90, 0.888),
     LeveredDeal("Testing lab: + manager + $88k rent", 1600, 441, 673, 178, 0.888),
+    # T-080, 2026-12-22. Hired-operator costs and decremental margins are assumptions.
+    LeveredDeal("Accreditation SaaS VA (Rejigg 111685): stated", 1000, 517, 928, 0, 0.85),
+    LeveredDeal("Accreditation SaaS: + $120k operator", 1000, 517, 928, 120, 0.85),
+    LeveredDeal("Accreditation SaaS: + $180k operator/dev", 1000, 517, 928, 180, 0.85),
+    LeveredDeal("Research cloud FL (BBF-556-500130): stated", 1395, 500.5, 728.8, 0, 0.80),
+    LeveredDeal("Research cloud FL: + $130k sysadmin", 1395, 500.5, 728.8, 130, 0.80),
+    LeveredDeal("Research cloud: + sysadmin + $60k servers", 1395, 500.5, 728.8, 190, 0.80),
+    LeveredDeal("Water treatment route FL (3949268)", 1200, 299.4, 957.9, 0, 0.50),
+    LeveredDeal("Union fire protection IL (tworld)", 2000, 650.9, 6000, 120, 0.25),
 ]
 
 if __name__ == "__main__":

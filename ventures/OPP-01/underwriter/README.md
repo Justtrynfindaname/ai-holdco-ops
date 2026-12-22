@@ -32,3 +32,10 @@ and downside coverage >= 1.10x. Manager, rent and decremental-margin inputs are
 assumptions until a seller answers; edit `DEALS` when they do.
 
 Run `python levered.py`.
+
+T-080 (2026-12-22) correction to the T-079 "price must be about 2x SDE or less"
+rule: that holds only for thin-margin businesses. The limit depends on margin. With no manager
+cost, the highest passing multiple is about 1.1-2.9x at a 20% SDE margin and about
+4.0-4.7x at 50% (before the $300k cash limit, which binds near a $1.6M price).
+Screen for SDE margin >= 40% first. Dated listing sources that load without an
+account: dealledger.org (by type), joinaccredited.com/deals, rejigg.com/for-sale.
