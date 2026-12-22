@@ -43,3 +43,8 @@ account: dealledger.org (by type), joinaccredited.com/deals, rejigg.com/for-sale
 T-082 (2026-12-22): 11 deals added to `levered.py`/`deals_backtest.csv`. On rejigg.com, detail pages with no
 asking price can be read by WebFetch as if revenue were the price and SDE were revenue. Use
 the figures on the category or state page.
+
+T-083 (2026-12-22): `decline_path()` shows cash after debt each year if revenue shrinks
+steadily and is not replaced. Run it on every financed lead: a deal can pass the one-off
+-20% case and still lose money by year 4 (Texas medical supply at -8% a year). A seller's
+"95% retention" claim means about -5% a year before new sales.

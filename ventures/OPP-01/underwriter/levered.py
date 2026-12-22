@@ -71,6 +71,16 @@ def max_price(d: LeveredDeal) -> float:
     return lo
 
 
+def decline_path(d: LeveredDeal, rate: float, price: float | None = None, years: int = YEARS) -> list[float]:
+    """Cash after debt per year if revenue shrinks by `rate` a year with no new sales.
+
+    The one-off -20% case misses slow erosion, which debt service does not follow
+    down (T-083). Costs other than the decremental margin are held fixed.
+    """
+    base = run(d, price)["base"]
+    return [base - d.revenue * d.decremental_margin * (1 - (1 - rate) ** y) for y in range(1, years + 1)]
+
+
 DEALS = [
     LeveredDeal("Phone validation SDH-1216-2 (no ask; 3.5x)", 1583, 452.3, 565.4, 40, 0.85),
     LeveredDeal("Auto transport broker SDH-1215-1", 1500, 427, 2670, 60, 0.25, 125),

@@ -1,5 +1,5 @@
 import pytest
-from levered import DEALS, LeveredDeal, annual_debt_service, guaranty_fee, max_price, run
+from levered import DEALS, LeveredDeal, annual_debt_service, decline_path, guaranty_fee, max_price, run
 
 
 def test_debt_service_matches_annuity():
@@ -26,3 +26,10 @@ def test_max_price_is_the_boundary():
 
 def test_hopeless_deal_has_no_price():
     assert max_price(LeveredDeal("x", 100, 10, 500, 50, 0.5)) == 0
+
+
+def test_decline_path_flat_and_shrinking():
+    d = DEALS[0]
+    assert decline_path(d, 0.0) == pytest.approx([run(d)["base"]] * 10)
+    # one year at -20% is the standard downside case
+    assert decline_path(d, 0.20)[0] == pytest.approx(run(d)["down"])
