@@ -87,6 +87,16 @@ DEALS = [
     LeveredDeal("Research cloud: + sysadmin + $60k servers", 1395, 500.5, 728.8, 190, 0.80),
     LeveredDeal("Water treatment route FL (3949268)", 1200, 299.4, 957.9, 0, 0.50),
     LeveredDeal("Union fire protection IL (tworld)", 2000, 650.9, 6000, 120, 0.25),
+    # T-081, 2026-12-22. Operator costs and decremental margins are assumptions.
+    LeveredDeal("CRE marketing software CA (Rejigg 109061)", 600, 245, 565, 0, 0.80),
+    LeveredDeal("CRE marketing software: + $60k part-time op", 600, 245, 565, 60, 0.80),
+    LeveredDeal("CRE marketing software: + $100k operator", 600, 245, 565, 100, 0.80),
+    LeveredDeal("Back-office software ME (Rejigg 113461)", 495, 165, 520, 0, 0.60),
+    LeveredDeal("Chronic care software IL (Rejigg 123137)", 750, 170, 360, 0, 0.80),
+    LeveredDeal("Cloud communications NY (Rejigg 123914)", 1300, 195, 275, 0, 0.70),
+    LeveredDeal("Subscription marketing software: + $100k op", 1250, 325, 650, 100, 0.80),
+    LeveredDeal("Petroleum compliance software PA (4.1x)", 2400, 588, 1800, 0, 0.70),
+    LeveredDeal("Data licensing AL (3.4x): + $100k operator", 2000, 588, 1100, 100, 0.85),
 ]
 
 if __name__ == "__main__":
