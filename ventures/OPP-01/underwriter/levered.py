@@ -97,6 +97,18 @@ DEALS = [
     LeveredDeal("Subscription marketing software: + $100k op", 1250, 325, 650, 100, 0.80),
     LeveredDeal("Petroleum compliance software PA (4.1x)", 2400, 588, 1800, 0, 0.70),
     LeveredDeal("Data licensing AL (3.4x): + $100k operator", 2000, 588, 1100, 100, 0.85),
+    # T-082, 2026-12-22. $150k working capital for the distributor (receivables and stock) is an assumption.
+    LeveredDeal("Medical supply TX (BBN 1022211): stated", 1700, 566.2, 2350.8, 0, 0.35, 150),
+    LeveredDeal("Medical supply TX: + $90k manager", 1700, 566.2, 2350.8, 90, 0.35, 150),
+    LeveredDeal("Medical supply TX: + $130k manager", 1700, 566.2, 2350.8, 130, 0.35, 150),
+    LeveredDeal("Compliance consulting/software PA: stated", 800, 230, 570, 0, 0.70),
+    LeveredDeal("Compliance consulting PA: + $90k operator", 800, 230, 570, 90, 0.70),
+    LeveredDeal("HVAC IN (SDH 12/22): + $90k manager", 1600, 443.7, 1244.2, 90, 0.50),
+    LeveredDeal("Adventure park IL (SDH 12/22): stated", 2200, 432.2, 2127.6, 0, 0.70),
+    LeveredDeal("Smog station CA (SDH 12/22): + $90k manager", 3800, 1025.1, 2065.6, 90, 0.70),
+    LeveredDeal("Car wash GA (SDH 12/22): stated, 10-yr loan", 6400, 752, 1246, 0, 0.80),
+    LeveredDeal("Mortgage software IL (Rejigg 112758): stated", 1000, 170, 675, 0, 0.70),
+    LeveredDeal("Web support agency IL (Rejigg 123368): stated", 750, 175, 795, 0, 0.50),
 ]
 
 if __name__ == "__main__":

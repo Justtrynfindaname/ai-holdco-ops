@@ -39,3 +39,7 @@ cost, the highest passing multiple is about 1.1-2.9x at a 20% SDE margin and abo
 4.0-4.7x at 50% (before the $300k cash limit, which binds near a $1.6M price).
 Screen for SDE margin >= 40% first. Dated listing sources that load without an
 account: dealledger.org (by type), joinaccredited.com/deals, rejigg.com/for-sale.
+
+T-082 (2026-12-22): 11 deals added to `levered.py`/`deals_backtest.csv`. On rejigg.com, detail pages with no
+asking price can be read by WebFetch as if revenue were the price and SDE were revenue. Use
+the figures on the category or state page.
