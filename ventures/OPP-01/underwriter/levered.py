@@ -1,0 +1,88 @@
+"""Levered screen for SBA-size deals (T-078). All figures USD thousands, pre-tax.
+
+Will's limit is $300k of his own cash in, not price (AUTH-22). This adds the
+debt side that underwrite.py lacks: total project cost, equity, reserve held
+back, and cash after debt service in a base and a -20% revenue case.
+
+Rules used (checked 2026-12-22):
+  - SBA initial acquisition: 10% equity of total project cost, DSCR >= 1.25x
+    on last fiscal year, no projections (SOP 50 10 8.1).
+  - Rate: 10.25% = prime 7.25% + 3.0%, the 7(a) variable cap over $350k.
+  - FY2027 guaranty fee on the 75% guaranteed share: 3% to $700k loan,
+    else 3.5% to $1M guaranteed and 3.75% above.
+Assumptions, not facts: $40k closing/diligence, reserve = 6 months of debt
+service in cash, manager/rent adjustments and decremental margins per deal.
+"""
+
+from dataclasses import dataclass
+
+RATE, YEARS, EQUITY, CLOSING_K, SHOCK = 0.1025, 10, 0.10, 40.0, 0.20
+CASH_LIMIT_K, MIN_DSCR, MIN_DOWNSIDE_DSCR = 300.0, 1.25, 1.10
+
+
+@dataclass
+class LeveredDeal:
+    name: str
+    price: float
+    earnings: float  # seller-stated SDE/EBITDA
+    revenue: float
+    adjustments: float  # manager, rent etc. the stated figure may leave out
+    decremental_margin: float  # profit lost per $1 of revenue lost
+    working_capital: float = 50.0
+
+
+def guaranty_fee(loan: float) -> float:
+    guaranteed = 0.75 * loan
+    if loan <= 700:
+        return 0.03 * guaranteed
+    return 0.035 * min(guaranteed, 1000) + 0.0375 * max(guaranteed - 1000, 0)
+
+
+def annual_debt_service(loan: float) -> float:
+    r = RATE / 12
+    return 12 * loan * r / (1 - (1 + r) ** (-12 * YEARS))
+
+
+def run(d: LeveredDeal, price: float | None = None) -> dict:
+    price = d.price if price is None else price
+    loan = 0.0
+    for _ in range(50):  # the fee is itself financed
+        project = price + CLOSING_K + d.working_capital + guaranty_fee(loan)
+        loan = (1 - EQUITY) * project
+    service = annual_debt_service(loan)
+    base = d.earnings - d.adjustments
+    down = base - SHOCK * d.revenue * d.decremental_margin
+    cash_in = EQUITY * project + service / 2
+    return dict(price=price, loan=loan, service=service, cash_in=cash_in,
+                base=base - service, down=down - service,
+                dscr=base / service, down_dscr=down / service,
+                ok=cash_in <= CASH_LIMIT_K and base / service >= MIN_DSCR
+                and down / service >= MIN_DOWNSIDE_DSCR)
+
+
+def max_price(d: LeveredDeal) -> float:
+    """Highest price meeting the cash limit and both coverage floors."""
+    lo, hi = 0.0, 5000.0
+    if not run(d, 1.0)["ok"]:
+        return 0.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if run(d, mid)["ok"] else (lo, mid)
+    return lo
+
+
+DEALS = [
+    LeveredDeal("Phone validation SDH-1216-2 (no ask; 3.5x)", 1583, 452.3, 565.4, 40, 0.85),
+    LeveredDeal("Auto transport broker SDH-1215-1", 1500, 427, 2670, 60, 0.25, 125),
+    LeveredDeal("Lighting SDH-1217-1", 1310, 424.7, 1771.6, 60, 0.52, 100),
+    LeveredDeal("Testing lab: figures as stated", 1600, 441, 673, 0, 0.888),
+    LeveredDeal("Testing lab: + $90k manager", 1600, 441, 673, 90, 0.888),
+    LeveredDeal("Testing lab: + manager + $88k rent", 1600, 441, 673, 178, 0.888),
+]
+
+if __name__ == "__main__":
+    print(f"{'deal':<46}{'price':>6}{'cash_in':>8}{'loan':>6}{'debt/y':>7}{'base':>6}{'down':>6}{'dscr':>6}{'dn':>6}{'maxbid':>7}")
+    for d in DEALS:
+        r = run(d)
+        print(f"{d.name:<46}{r['price']:>6.0f}{r['cash_in']:>8.0f}{r['loan']:>6.0f}{r['service']:>7.0f}"
+              f"{r['base']:>6.0f}{r['down']:>6.0f}{r['dscr']:>6.2f}{r['down_dscr']:>6.2f}{max_price(d):>7.0f}")

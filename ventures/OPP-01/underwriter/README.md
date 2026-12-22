@@ -22,3 +22,13 @@ Listing data is from 2026-12-15; availability must be rechecked.
 Every deal output shows the base case and the downside case side by side (downside cash and downside yield at the asking price), as Will asked on 2026-12-16. If a deal is financed with debt, the downside case must also cover debt service; that check gets added when a loan structure is proposed.
 
 All inputs are seller-stated. Nothing here is verified financial data.
+
+## Levered screen (`levered.py`, T-078)
+
+For deals priced above Will's $300k cash limit. Shows cash in (10% equity plus six
+months of debt service held back), cash after debt in a base and a -20% revenue
+case, and the highest price that keeps cash in <= $300k, lender coverage >= 1.25x
+and downside coverage >= 1.10x. Manager, rent and decremental-margin inputs are
+assumptions until a seller answers; edit `DEALS` when they do.
+
+Run `python levered.py`.
