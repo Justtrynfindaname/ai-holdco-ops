@@ -48,3 +48,8 @@ T-083 (2026-12-22): `decline_path()` shows cash after debt each year if revenue 
 steadily and is not replaced. Run it on every financed lead: a deal can pass the one-off
 -20% case and still lose money by year 4 (Texas medical supply at -8% a year). A seller's
 "95% retention" claim means about -5% a year before new sales.
+
+T-086 (2026-12-23): before modeling any lead, search its description for other listings of
+the same business. The guitar-string jewelry store was on Flippa twice: $310K ask on $12.9K a
+month, and an ended broker listing at $780K (cut from $1.05M) on $8.3K a month. Model both
+profit figures until the seller explains the gap.
