@@ -119,6 +119,19 @@ DEALS = [
     LeveredDeal("Car wash GA (SDH 12/22): stated, 10-yr loan", 6400, 752, 1246, 0, 0.80),
     LeveredDeal("Mortgage software IL (Rejigg 112758): stated", 1000, 170, 675, 0, 0.70),
     LeveredDeal("Web support agency IL (Rejigg 123368): stated", 750, 175, 795, 0, 0.50),
+    # T-088, 2026-12-24, BusinessBroker.net daily feed. Operator costs, decremental margins and working capital are assumptions.
+    LeveredDeal("Masonry AZ (BBN 1020419): + $150k GM/estimator", 1300, 978, 2760, 150, 0.40, 150),
+    LeveredDeal("Masonry AZ: 2026 volume 35% lower", 1300, 978 - 0.35 * 2760 * 0.40, 2760 * 0.65, 150, 0.40, 150),
+    LeveredDeal("Masonry AZ: 2026 volume 50% lower", 1300, 978 - 0.50 * 2760 * 0.40, 2760 * 0.50, 150, 0.40, 150),
+    LeveredDeal("Security installer TX (BBN 1022371): + $110k op", 750, 462.3, 811.8, 110, 0.70),
+    LeveredDeal("Security installer TX: earlier $397k + $110k op", 750, 396.9, 780.2, 110, 0.70),
+    LeveredDeal("Lab equipment repair LA (BBN 1022159): + $80k op", 825, 255.8, 772.5, 80, 0.60),
+    LeveredDeal("Automation controls MA (BBN 1021991): + $120k op", 995, 432.3, 1138.7, 120, 0.50, 100),
+    LeveredDeal("Auto repair Cape Coral FL (1022319): + $90k mgr", 2195, 664.4, 4196.9, 90, 0.40, 75),
+    LeveredDeal("Towing Phoenix (1020575): + $80k manager", 1500, 440, 2347, 80, 0.50, 75),
+    LeveredDeal("Landscape/snow NH (1021494): + $100k manager", 1475, 491.9, 1418.4, 100, 0.45, 75),
+    LeveredDeal("HVAC NH (1017722): + $90k manager", 750, 303.9, 1011, 90, 0.45),
+    LeveredDeal("Auto repair Pittsburgh (1021940): + $85k mgr", 1500, 441.2, 1515.5, 85, 0.50),
 ]
 
 if __name__ == "__main__":
