@@ -132,6 +132,10 @@ DEALS = [
     LeveredDeal("Landscape/snow NH (1021494): + $100k manager", 1475, 491.9, 1418.4, 100, 0.45, 75),
     LeveredDeal("HVAC NH (1017722): + $90k manager", 750, 303.9, 1011, 90, 0.45),
     LeveredDeal("Auto repair Pittsburgh (1021940): + $85k mgr", 1500, 441.2, 1515.5, 85, 0.50),
+    # T-090, 2026-12-25. Two retiring owners replaced at the Boston median ($106k each + 15%), an assumption.
+    LeveredDeal("Boston condo manager (BBS 2567151): + $244k staff", 1750, 700, 2200, 244, 0.50, 75),
+    LeveredDeal("Boston condo manager: 0.70 lost per $1", 1750, 700, 2200, 244, 0.70, 75),
+    LeveredDeal("Boston condo manager: at $1.5M", 1500, 700, 2200, 244, 0.50, 75),
 ]
 
 if __name__ == "__main__":
