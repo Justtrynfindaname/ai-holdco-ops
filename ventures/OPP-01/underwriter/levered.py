@@ -136,6 +136,14 @@ DEALS = [
     LeveredDeal("Boston condo manager (BBS 2567151): + $244k staff", 1750, 700, 2200, 244, 0.50, 75),
     LeveredDeal("Boston condo manager: 0.70 lost per $1", 1750, 700, 2200, 244, 0.70, 75),
     LeveredDeal("Boston condo manager: at $1.5M", 1500, 700, 2200, 244, 0.50, 75),
+    # T-094, 2026-12-26, Viking Mergers. No ask on the pest line (3.0x assumed); manager costs are assumptions.
+    LeveredDeal("Pest monitoring line (Viking 2090): stated, 3.0x", 1192, 397.3, 743.9, 0, 0.66, 75),
+    LeveredDeal("Pest monitoring line: + $60k part-time op", 1192, 397.3, 743.9, 60, 0.66, 75),
+    LeveredDeal("Pest monitoring line: + $110k manager", 1192, 397.3, 743.9, 110, 0.66, 75),
+    LeveredDeal("Component assembler (Viking 2072): + $110k mgr", 1675, 597.3, 1503.3, 110, 0.42, 125),
+    LeveredDeal("Component assembler: + $150k manager", 1675, 597.3, 1503.3, 150, 0.42, 125),
+    LeveredDeal("Online auctions VA (Viking 2029): + $110k mgr", 1250, 412.7, 678.2, 110, 0.75),
+    LeveredDeal("Promo importer (Viking 2040): 3.0x + $130k mgr", 3600, 1200, 4800, 130, 0.35, 200),
 ]
 
 if __name__ == "__main__":
